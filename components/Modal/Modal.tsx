@@ -1,3 +1,5 @@
+'use client';
+
 import css from "./Modal.module.css";
 import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
@@ -18,7 +20,7 @@ export default function Modal({ children, onClose }: Props) {
 
     window.addEventListener("keydown", handleEsc);
 
-    // ❗ Блокування скролу сторінки
+   
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
