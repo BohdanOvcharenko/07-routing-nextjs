@@ -14,7 +14,13 @@ import { fetchNotes } from '@/lib/api';
 
 import css from './App.module.css';
 
-export default function NotesClient() {
+type Props = {
+  initialTag?: string;
+};
+
+export default function NotesClient({
+  initialTag,
+}: Props) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,8 +34,8 @@ export default function NotesClient() {
   };
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['notes', page, search],
-    queryFn: () => fetchNotes({ page, search }),
+    queryKey: ['notes', page, search, initialTag],
+    queryFn: () => fetchNotes({ page, search, tag: initialTag }),
     placeholderData: keepPreviousData,
   });
 
