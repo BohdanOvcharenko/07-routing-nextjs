@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import css from './SidebarNotes.module.scss';
+import css from './SidebarNotes.module.css';
 
 const tags = [
   'Todo',
