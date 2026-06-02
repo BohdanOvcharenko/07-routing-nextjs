@@ -1,31 +1,30 @@
-// app/notes/[id]/page.tsx
-
-import {
-  QueryClient,
-  HydrationBoundary,
-  dehydrate,
-} from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
-import NoteDetailsClient from "./NoteDetails.client";
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query"
+import NoteDetailsClient from '@/app/notes/[id]/NoteDetails.client';
 
 type Props = {
-  params: { id: string };
-};
+    params: Promise<{ id: string }>
+}
 
 const NoteDetails = async ({ params }: Props) => {
-  const { id } = params;
-  const queryClient = new QueryClient();
+    const { id } = await params;
 
-  await queryClient.prefetchQuery({
-    queryKey: ["note", id],
-    queryFn: () => fetchNoteById(id),
-  });
+    const queryClient = new QueryClient();
 
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <NoteDetailsClient />
-    </HydrationBoundary>
-  );
-};
+    await queryClient.prefetchQuery({
+        queryKey: ['note', id],
+        queryFn: () => fetchNoteById(id),
+    })
+
+
+    return (
+        <>
+            <HydrationBoundary state={dehydrate(queryClient)}>
+
+                <NoteDetailsClient />
+            </HydrationBoundary>
+        </>
+    )
+}
 
 export default NoteDetails;
