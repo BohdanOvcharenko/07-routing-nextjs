@@ -1,60 +1,65 @@
 import axios from "axios";
-import type { Note } from "../types/note";
+import type { AxiosResponse } from "axios";
+import type { Note, CreateNoteDto } from "@/types/note";
 
-
-
-export interface NotesResponseProps {
+export interface NotesResponse {
   notes: Note[];
   totalPages: number;
 }
 
-interface FetchNotesProps {
-  page: number;
-  search: string;
+export interface ApiError {
+  message: string;
+  error?: string;
+}
+
+const token = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
+
+// 🔥 створюємо інстанс axios
+const api = axios.create({
+  baseURL: "https://notehub-public.goit.study/api",
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
+
+// GET notes
+export const fetchNotes = async (params: {
+  search?: string;
   tag?: string;
-}
+  page?: number;
+  perPage?: number;
+  sortBy?: "created" | "updated";
+}): Promise<NotesResponse> => {
+  const response: AxiosResponse<NotesResponse> = await api.get("/notes", {
+    params,
+  });
 
-export const fetchNotes = async ({page, search, tag,}: FetchNotesProps): Promise<NotesResponseProps> => {
-  const response = await axios.get<NotesResponseProps>(
-    'https://notehub-public.goit.study/api/notes',
-    {
-      params: {
-        page,
-        search,
-        ...(tag ? { tag } : {}),
-      },
-      headers: {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-      }
-    }   
-    );
-     return response.data;
-}
-
-
-interface CreateNoteProps {
-  title: string;
-  content: string;
-}
-
-export const createNote = async (newNote: CreateNoteProps): Promise<Note> => {
-    const response = await axios.post <Note>('https://notehub-public.goit.study/api/notes', newNote, {headers: {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-      }});
-    return response.data;
+  return response.data;
 };
 
-export const deleteNote = async (id: string): Promise<Note> => {
-    const response = await axios.delete <Note>(`https://notehub-public.goit.study/api/notes/${id}`, {headers: {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-      }});
-    return response.data;
-};  
+// CREATE note
+export const createNote = async (
+  data: CreateNoteDto
+): Promise<Note> => {
+  const response: AxiosResponse<Note> = await api.post("/notes", data);
 
-export const fetchNoteById = async (id: string): Promise<Note> => {
-    const response = await axios.get <Note>(`https://notehub-public.goit.study/api/notes/${id}`, {headers: {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-      }});
-    return response.data;
+  return response.data;
 };
 
+// DELETE note
+export const deleteNote = async (
+  id: string
+): Promise<Note> => {
+  const response: AxiosResponse<Note> = await api.delete(`/notes/${id}`);
+
+  return response.data;
+};
+
+// GET note by id
+export const fetchNoteById = async (
+  id: string
+): Promise<Note> => {
+  const response: AxiosResponse<Note> = await api.get(`/notes/${id}`);
+
+  return response.data;
+};

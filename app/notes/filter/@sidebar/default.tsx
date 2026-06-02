@@ -1,36 +1,30 @@
-import Link from 'next/link';
-import css from './SidebarNotes.module.css';
+import Link from "next/link";
 
-const tags = [
-  'Todo',
-  'Work',
-  'Personal',
-  'Meeting',
-  'Shopping',
-];
-
-export default function SidebarNotes() {
+export default function Default() {
   return (
-    <ul className={css.menuList}>
-      <li className={css.menuItem}>
-        <Link
-          href="/notes/filter/all"
-          className={css.menuLink}
-        >
-          All notes
-        </Link>
-      </li>
-
-      {tags.map((tag) => (
-        <li key={tag} className={css.menuItem}>
-          <Link
-            href={`/notes/filter/${tag}`}
-            className={css.menuLink}
-          >
-            {tag}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <aside>
+      <nav>
+        <ul>
+          <li>
+            <Link href="/notes/filter/all">All notes</Link>
+          </li>
+          <li>
+            <Link href="/notes/filter/todo">Todo</Link>
+          </li>
+          <li>
+            <Link href="/notes/filter/work">Work</Link>
+          </li>
+          <li>
+            <Link href="/notes/filter/personal">Personal</Link>
+          </li>
+          <li>
+            <Link href="/notes/filter/meeting">Meeting</Link>
+          </li>
+          <li>
+            <Link href="/notes/filter/shopping">Shopping</Link>
+          </li>
+        </ul>
+      </nav>
+    </aside>
   );
 }

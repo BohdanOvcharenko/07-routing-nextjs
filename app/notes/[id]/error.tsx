@@ -1,7 +1,16 @@
+// app/notes/error.tsx
+
 'use client';
 
-export default function NoteDetailsError({ error }: { error: Error }) {
+type Props = {
+  error: Error;
+  reset: () => void;
+};
+
+const Error = ({ error, reset }: Props) => {
   return (
-        <p>Could not fetch note details. {error.message}</p>
-    );
+    <p>Could not fetch the list of notes. {error.message}</p>
+  );
 }
+
+export default Error;

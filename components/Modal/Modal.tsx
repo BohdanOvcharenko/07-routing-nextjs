@@ -1,53 +1,41 @@
-import css from './Modal.module.css'
+import css from "./Modal.module.css";
+import { createPortal } from "react-dom";
+import type { ReactNode } from "react";
+import { useEffect } from "react";
 
-import { useEffect, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
-
-interface ModalProps {
+type Props = {
   children: ReactNode;
   onClose: () => void;
-}
+};
 
+export default function Modal({ children, onClose }: Props) {
+  const root = document.getElementById("modal-root")!;
 
-export default function Modal({ children, onClose }: ModalProps) {
   useEffect(() => {
-  const handleEscape = (
-    event: KeyboardEvent
-  ) => {
-    if (event.key === 'Escape') {
-      onClose();
-    }
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleEsc);
+
+    // ❗ Блокування скролу сторінки
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", handleEsc);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [onClose]);
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) onClose();
   };
 
-  document.body.style.overflow = 'hidden';
-
-  window.addEventListener(
-    'keydown',
-    handleEscape
+  return createPortal(
+    <div className={css.backdrop} onClick={handleBackdropClick}>
+      <div className={css.modal}>{children}</div>
+    </div>,
+    root
   );
-
-  return () => {
-    document.body.style.overflow = '';
-
-    window.removeEventListener(
-      'keydown',
-      handleEscape
-    );
-  };
-}, [onClose]);
-
-    return createPortal(
-        <div
-            className={css.backdrop}
-            role="dialog"
-            aria-modal="true"
-            onClick={onClose}
-        >
-            <div className={css.modal} onClick={(e) => e.stopPropagation()}>
-                {children}
-            </div>
-        </div>,
-        document.body
-    );
 }
-

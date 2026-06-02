@@ -1,4 +1,6 @@
-import NotesClient from '../../Notes.client';
+import { QueryClient, dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import NotesClient from "./Notes.client";
+import { fetchNotes } from "@/lib/api";
 
 type Props = {
   params: Promise<{
@@ -6,15 +8,30 @@ type Props = {
   }>;
 };
 
-export default async function FilterPage({
-  params,
-}: Props) {
+export default async function NotesPage({ params }: Props) {
   const { slug } = await params;
 
-  const tag =
-    slug[0] === 'all'
-      ? undefined
-      : slug[0];
+  const queryClient = new QueryClient();
 
-  return <NotesClient initialTag={tag} />;
+  const page = 1;
+  const perPage = 12;
+  const search = "";
+  const tag = slug?.[0] !== "all" ? slug?.[0] : "";
+
+  await queryClient.prefetchQuery({
+    queryKey: ["notes", page, perPage, search, tag],
+    queryFn: () =>
+      fetchNotes({
+        page,
+        perPage,
+        search,
+        tag: tag || undefined,
+      }),
+  });
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <NotesClient tag={tag} />
+    </HydrationBoundary>
+  );
 }

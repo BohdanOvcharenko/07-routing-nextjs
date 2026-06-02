@@ -1,16 +1,23 @@
+import { ReactNode } from "react";
+
 type Props = {
-  children: React.ReactNode;
-  sidebar: React.ReactNode;
+  children: ReactNode;
+  sidebar: ReactNode;
 };
 
-export default function NotesLayout({
+export default function FilterLayout({
   children,
   sidebar,
 }: Props) {
   return (
-    <section>
-      <aside>{sidebar}</aside>
-      <div>{children}</div>
-    </section>
+    <div style={{ display: "flex", gap: "20px" }}>
+      <aside style={{ width: "250px" }}>
+        {sidebar}
+      </aside>
+
+      <main style={{ flex: 1 }}>
+        {children}
+      </main>
+    </div>
   );
 }
