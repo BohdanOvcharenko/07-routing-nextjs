@@ -6,7 +6,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-const Modal = ({ children }: Props) => {
+const Modall = ({ children }: Props) => {
   const router = useRouter();
   
   const close = () => router.back();
@@ -21,4 +21,4 @@ const Modal = ({ children }: Props) => {
   );
 };
 
-export default Modal;
+export default Modall;

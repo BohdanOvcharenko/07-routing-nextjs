@@ -1,5 +1,5 @@
 import { fetchNoteById } from '@/lib/api';
-import Modall from '@/components/Modall/Modall';
+import Modall from '@/components/ModalClient/Modall';
 type Props = {
   params: Promise<{ id: string }>;
 };
